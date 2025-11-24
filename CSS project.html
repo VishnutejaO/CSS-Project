@@ -1,0 +1,1742 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Strategic Consulting - Transform Your Business</title>
+	<style>
+
+* {
+	margin: 0;
+	padding: 0;
+	box-sizing: border-box;
+}
+
+
+body {
+	font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+	line-height: 1.6;
+	color: #1a202c;
+	overflow-x: hidden;
+	background: #f8fafc;
+}
+
+
+.navbar {
+	position: fixed;
+	top: 0;
+	width: 100%;
+	background: #FFFFFF;
+	padding: 1.5rem 5%;
+	z-index: 1000;
+	transition: all 0.3s ease;
+	border-bottom: 1px solid rgba(71, 85, 105, 0.1);
+}
+
+.nav-container {
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	max-width: 1200px;
+	margin: 0 auto;
+}
+
+.logo {
+	font-size: 1.8rem;
+	font-weight: 700;
+	background: linear-gradient(135deg, #475569, #64748b);
+	-webkit-background-clip: text;
+	-webkit-text-fill-color: transparent;
+	background-clip: text;
+	display: flex;
+	align-items: center;
+	gap: 0.8rem;
+	text-decoration: none;
+	transition: all 0.3s ease;
+}
+
+.logo:hover {
+	transform: scale(1.05);
+}
+
+.logo-icon {
+	width: 32px;
+	height: 32px;
+	background: linear-gradient(135deg, #475569, #64748b);
+	border-radius: 8px;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	color: white;
+	font-size: 1rem;
+	flex-shrink: 0;
+}
+
+.nav-links {
+	display: flex;
+	list-style: none;
+	gap: 3rem;
+}
+
+.nav-links a {
+	text-decoration: none;
+	color: #1a202c;
+	font-weight: 500;
+	transition: all 0.3s ease;
+	position: relative;
+	padding: 0.5rem 0;
+}
+
+.nav-links a:hover {
+	color: #475569;
+}
+
+.nav-links a::after {
+	content: '';
+	position: absolute;
+	width: 0;
+	height: 2px;
+	bottom: 0;
+	left: 50%;
+	transform: translateX(-50%);
+	background: linear-gradient(135deg, #475569, #64748b);
+	transition: width 0.3s ease;
+}
+
+.nav-links a:hover::after,
+.nav-links a.active::after {
+	width: 100%;
+}
+
+.nav-links a.active {
+	color: #475569;
+	font-weight: 600;
+}
+
+.mobile-menu {
+	display: none;
+	flex-direction: column;
+	cursor: pointer;
+}
+
+.mobile-menu span {
+	width: 28px;
+	height: 3px;
+	background: #475569;
+	margin: 4px 0;
+	transition: 0.3s;
+	border-radius: 2px;
+}
+
+
+.hero {
+	height: 100vh;
+	min-height: 600px;
+	background: linear-gradient(135deg, #1e293b 0%, #475569 50%, #64748b 100%);
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	text-align: center;
+	color: white;
+	position: relative;
+	overflow: hidden;
+}
+
+.hero::before {
+	content: '';
+	position: absolute;
+	top: 0;
+	left: 0;
+	right: 0;
+	bottom: 0;
+	background-image:
+		linear-gradient(rgba(255, 255, 255, 0.08) 1px, transparent 1px),
+		linear-gradient(90deg, rgba(255, 255, 255, 0.08) 1px, transparent 1px);
+	background-size: 60px 60px;
+	background-position: 0 0, 0 0;
+	animation: gridMove 20s linear infinite;
+}
+
+@keyframes gridMove {
+	0% {
+		transform: translate(0, 0);
+	}
+
+	100% {
+		transform: translate(60px, 60px);
+	}
+}
+
+.hero-content {
+	max-width: 900px;
+	padding: 0 2rem;
+	margin-top: 8rem;
+	transform: translateY(50px);
+	opacity: 0;
+	animation: fadeInUp 1.2s ease forwards;
+	z-index: 2;
+	position: relative;
+}
+
+@keyframes fadeInUp {
+	to {
+		transform: translateY(0);
+		opacity: 1;
+	}
+}
+
+.hero h1 {
+	font-size: clamp(2.8rem, 7vw, 5rem);
+	font-weight: 800;
+	margin-bottom: 2rem;
+	line-height: 1.1;
+	letter-spacing: -2px;
+}
+
+.hero p {
+	font-size: clamp(1.2rem, 3vw, 1.5rem);
+	margin-bottom: 3rem;
+	opacity: 0.95;
+	font-weight: 300;
+}
+
+
+.hero-content h1,
+.hero-content p {
+	transition: opacity 0.5s ease-in-out;
+}
+
+.text-fade-out {
+	opacity: 0;
+}
+
+.cta-button {
+	display: inline-block;
+	padding: 1.2rem 3rem;
+	background: rgba(255, 255, 255, 0.95);
+	color: #1e293b;
+	text-decoration: none;
+	font-weight: 700;
+	border-radius: 60px;
+	transition: all 0.4s ease;
+	box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+	backdrop-filter: blur(10px);
+	border: 2px solid rgba(255, 255, 255, 0.3);
+}
+
+.cta-button:hover {
+	transform: translateY(-5px) scale(1.05);
+	box-shadow: 0 30px 60px rgba(0, 0, 0, 0.3);
+	background: rgba(255, 255, 255, 1);
+}
+
+.geometric-shapes {
+	position: absolute;
+	top: 0;
+	left: 0;
+	width: 100%;
+	height: 100%;
+	overflow: hidden;
+	pointer-events: none;
+	z-index: 1;
+}
+
+.geo-shape {
+	position: absolute;
+	opacity: 0.15;
+}
+
+.geo-shape:nth-child(1) {
+	top: 20%;
+	left: 15%;
+	width: 120px;
+	height: 120px;
+	background: linear-gradient(45deg, #fff, transparent);
+	clip-path: polygon(30% 0%, 70% 0%, 100% 30%, 100% 70%, 70% 100%, 30% 100%, 0% 70%, 0% 30%);
+	animation: float 12s ease-in-out infinite;
+}
+
+.geo-shape:nth-child(2) {
+	top: 15%;
+	right: 20%;
+	width: 100px;
+	height: 100px;
+	background: linear-gradient(135deg, #fff, transparent);
+	clip-path: polygon(50% 0%, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%);
+	animation: float 10s ease-in-out infinite reverse;
+}
+
+.geo-shape:nth-child(3) {
+	top: 60%;
+	left: 10%;
+	width: 80px;
+	height: 80px;
+	background: linear-gradient(90deg, #fff, transparent);
+	clip-path: polygon(25% 0%, 75% 0%, 100% 50%, 75% 100%, 25% 100%, 0% 50%);
+	animation: float 8s ease-in-out infinite;
+}
+
+.geo-shape:nth-child(4) {
+	top: 70%;
+	right: 15%;
+	width: 90px;
+	height: 90px;
+	background: linear-gradient(180deg, #fff, transparent);
+	clip-path: polygon(50% 0%, 90% 20%, 100% 60%, 75% 100%, 25% 100%, 0% 60%, 10% 20%);
+	animation: float 14s ease-in-out infinite;
+}
+
+.geo-shape:nth-child(5) {
+	top: 35%;
+	left: 50%;
+	transform: translateX(-50%);
+	width: 110px;
+	height: 110px;
+	background: linear-gradient(270deg, #fff, transparent);
+	clip-path: polygon(50% 0%, 83% 12%, 100% 43%, 94% 78%, 68% 100%, 32% 100%, 6% 78%, 0% 43%, 17% 12%);
+	animation: float 9s ease-in-out infinite;
+}
+
+@keyframes float {
+
+	0%,
+	100% {
+		transform: translateY(0px) rotate(0deg);
+	}
+
+	50% {
+		transform: translateY(-30px) rotate(180deg);
+	}
+}
+
+
+.section {
+	padding: 8rem 5%;
+	max-width: 1200px;
+	margin: 0 auto;
+}
+
+.section-title {
+	text-align: center;
+	font-size: clamp(2.5rem, 5vw, 3.5rem);
+	font-weight: 800;
+	margin-bottom: 4rem;
+	color: #1e293b;
+	opacity: 0;
+	transform: translateY(30px);
+	letter-spacing: -1px;
+}
+
+.section-title.fade-in {
+	animation: fadeInUp 0.8s ease forwards;
+	animation-delay: 0.15s;
+}
+
+.services {
+	background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 50%, #f8fafc 100%);
+	position: relative;
+}
+
+.services::before {
+	content: '';
+	position: absolute;
+	top: 0;
+	left: 0;
+	right: 0;
+	bottom: 0;
+}
+
+.services-container {
+	position: relative;
+	z-index: 2;
+}
+
+.services-layout {
+	display: grid;
+	grid-template-columns: 1fr 400px;
+	gap: 4rem;
+	margin-top: 4rem;
+	align-items: start;
+}
+
+.services-content {
+	background: rgba(255, 255, 255, 0.8);
+	border-radius: 25px;
+	padding: 2.5rem;
+	backdrop-filter: blur(15px);
+	border: 2px solid rgba(71, 85, 105, 0.1);
+	min-height: 400px;
+	transition: all 0.5s ease;
+}
+
+.service-details {
+	opacity: 0;
+	transform: translateY(20px);
+	transition: all 0.5s ease;
+	display: none;
+}
+
+.service-details.active {
+	opacity: 1;
+	transform: translateY(0);
+	display: block;
+}
+
+.service-details h3 {
+	font-size: 1.8rem;
+	font-weight: 800;
+	margin-bottom: 1rem;
+	color: #1e293b;
+}
+
+.service-details .service-subtitle {
+	font-size: 1rem;
+	color: #475569;
+	margin-bottom: 1.5rem;
+	font-weight: 500;
+}
+
+.service-details p {
+	color: #64748b;
+	line-height: 1.7;
+	font-size: 1rem;
+	margin-bottom: 1.5rem;
+}
+
+.service-features {
+	list-style: none;
+	padding: 0;
+	margin-top: 1.5rem;
+}
+
+.service-features li {
+	display: flex;
+	align-items: center;
+	gap: 0.8rem;
+	padding: 0.6rem 0;
+	border-bottom: 1px solid rgba(71, 85, 105, 0.08);
+}
+
+.service-features li:last-child {
+	border-bottom: none;
+}
+
+.feature-check {
+	width: 20px;
+	height: 20px;
+	background: linear-gradient(135deg, #475569, #64748b);
+	border-radius: 50%;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	color: white;
+	font-size: 0.7rem;
+	flex-shrink: 0;
+}
+
+.services-tabs {
+	display: flex;
+	flex-direction: column;
+	gap: 1rem;
+}
+
+.service-tab {
+	background: rgba(255, 255, 255, 0.7);
+	border: 2px solid rgba(71, 85, 105, 0.1);
+	border-radius: 18px;
+	padding: 1rem;
+	cursor: pointer;
+	transition: all 0.3s ease;
+	position: relative;
+	overflow: hidden;
+	display: flex;
+	align-items: center;
+	gap: 1rem;
+}
+
+.service-tab:hover,
+.service-tab.active {
+	background: rgba(255, 255, 255, 0.9);
+	border-color: rgba(71, 85, 105, 0.3);
+	transform: translateX(10px);
+	box-shadow: 0 10px 30px rgba(71, 85, 105, 0.15);
+}
+
+.service-tab.active {
+	background: rgba(71, 85, 105, 0.1);
+	border-color: rgba(71, 85, 105, 0.4);
+}
+
+.service-tab::before {
+	content: '';
+	position: absolute;
+	left: 0;
+	top: 0;
+	bottom: 0;
+	width: 0;
+	background: linear-gradient(135deg, #475569, #64748b);
+	transition: width 0.3s ease;
+}
+
+.service-tab.active::before {
+	width: 4px;
+}
+
+.tab-icon {
+	font-size: 2rem;
+	flex-shrink: 0;
+	width: 50px;
+	height: 50px;
+	background: linear-gradient(135deg, rgba(71, 85, 105, 0.1), rgba(100, 116, 139, 0.1));
+	border-radius: 12px;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	transition: all 0.3s ease;
+}
+
+.tab-content {
+	flex: 1;
+	min-width: 0;
+}
+
+.service-tab h4 {
+	font-size: 1rem;
+	font-weight: 700;
+	color: #1e293b;
+	margin-bottom: 0.3rem;
+	position: relative;
+	z-index: 2;
+}
+
+.service-tab p {
+	color: #64748b;
+	font-size: 0.8rem;
+	line-height: 1.3;
+	position: relative;
+	z-index: 2;
+}
+
+.service-tab:hover .tab-icon,
+.service-tab.active .tab-icon {
+	background: linear-gradient(135deg, #475569, #64748b);
+	color: white;
+	transform: scale(1.05);
+}
+
+.about-section {
+	background: linear-gradient(135deg, #1e293b 0%, #475569 100%);
+	color: white;
+	position: relative;
+	overflow: hidden;
+}
+
+.about-section::before {
+	content: '';
+	position: absolute;
+	top: 0;
+	left: 0;
+	right: 0;
+	bottom: 0;
+	z-index: 1;
+	background-image:
+		repeating-linear-gradient(45deg,
+			rgba(255, 255, 255, 0.06),
+			rgba(255, 255, 255, 0.06) 1px,
+			transparent 1px,
+			transparent 100px),
+		repeating-linear-gradient(-45deg,
+			rgba(255, 255, 255, 0.06),
+			rgba(255, 255, 255, 0.06) 1px,
+			transparent 1px,
+			transparent 100px);
+}
+
+.about {
+	display: grid;
+	grid-template-columns: 1fr 1fr;
+	gap: 4rem;
+	align-items: center;
+	position: relative;
+	z-index: 2;
+}
+
+.about-content {
+	position: relative;
+}
+
+.about-content::before {
+	content: '';
+	position: absolute;
+	left: -2rem;
+	top: 0;
+	bottom: 0;
+	width: 4px;
+	background: linear-gradient(to bottom, #64748b, transparent);
+	border-radius: 2px;
+}
+
+.about-content h2 {
+	font-size: clamp(2.2rem, 4vw, 3.2rem);
+	font-weight: 800;
+	margin-bottom: 2.5rem;
+	color: white;
+	letter-spacing: -1px;
+	line-height: 1.2;
+}
+
+.about-content .highlight {
+	color: #94a3b8;
+	font-weight: 600;
+	font-size: 1.3rem;
+	margin-bottom: 2rem;
+	letter-spacing: 0.5px;
+}
+
+.about-content p {
+	color: rgba(255, 255, 255, 0.85);
+	margin-bottom: 2rem;
+	font-size: 1.15rem;
+	line-height: 1.8;
+}
+
+.about-content a {
+    color: #94a3b8;
+    text-decoration: none;
+    font-weight: 600;
+    background: linear-gradient(135deg, #94a3b8, #cbd5e1);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    position: relative;
+    transition: all 0.3s ease;
+}
+
+.about-content a::after {
+    content: '';
+    position: absolute;
+    width: 100%;
+    height: 2px;
+    bottom: -2px;
+    left: 0;
+    background: linear-gradient(135deg, #94a3b8, #cbd5e1);
+    transform: scaleX(0);
+    transform-origin: right;
+    transition: transform 0.3s ease;
+}
+
+.about-content a:hover::after {
+    transform: scaleX(1);
+    transform-origin: left;
+}
+
+.about-content a:hover {
+    opacity: 0.8;
+}
+
+.about-features {
+	display: grid;
+	grid-template-columns: repeat(2, 1fr);
+	gap: 1.5rem;
+	margin: 3rem 0;
+}
+
+.feature-item {
+	display: flex;
+	align-items: center;
+	gap: 1rem;
+	padding: 1rem;
+	background: rgba(255, 255, 255, 0.05);
+	border-radius: 15px;
+	backdrop-filter: blur(10px);
+	border: 1px solid rgba(255, 255, 255, 0.1);
+	transition: all 0.3s ease;
+}
+
+.feature-item:hover {
+	background: rgba(255, 255, 255, 0.08);
+	transform: translateX(5px);
+}
+
+.feature-icon {
+	width: 40px;
+	height: 40px;
+	background: linear-gradient(135deg, #64748b, #94a3b8);
+	border-radius: 50%;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	font-size: 1.2rem;
+	flex-shrink: 0;
+}
+
+.feature-text {
+	color: rgba(255, 255, 255, 0.9);
+	font-weight: 500;
+	font-size: 0.95rem;
+}
+
+.stats {
+	display: grid;
+	grid-template-columns: repeat(2, 1fr);
+	gap: 1.5rem;
+	margin-top: 0;
+}
+
+.stat:first-child {
+	grid-column: 1 / -1;
+}
+
+.stat {
+	text-align: center;
+	padding: 1.5rem;
+	background: rgba(255, 255, 255, 0.1);
+	border-radius: 20px;
+	backdrop-filter: blur(10px);
+	transition: all 0.3s ease;
+}
+
+.stat:hover {
+	transform: scale(1.05);
+	background: rgba(255, 255, 255, 0.15);
+}
+
+.stat-number {
+	font-size: 3rem;
+	font-weight: 900;
+	color: #94a3b8;
+	display: block;
+}
+
+.stat-label {
+	color: rgba(255, 255, 255, 0.8);
+	font-size: 0.9rem;
+	text-transform: uppercase;
+	letter-spacing: 1px;
+	margin-top: 0.5rem;
+}
+
+.about-visual {
+	position: relative;
+	display: flex;
+	flex-direction: column;
+	gap: 2rem;
+}
+
+.about-image {
+	position: relative;
+	height: 350px;
+	max-width: 450px;
+	margin: 0 auto;
+	background: rgba(255, 255, 255, 0.05);
+	border-radius: 30px;
+	backdrop-filter: blur(15px);
+	overflow: hidden;
+	border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.about-image img {
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+	border-radius: 30px;
+	opacity: 0.7;
+}
+
+.about-image::before {
+	content: '';
+	position: absolute;
+	top: -50%;
+	left: -50%;
+	width: 200%;
+	height: 200%;
+	background: conic-gradient(from 0deg, transparent, rgba(100, 116, 139, 0.3), transparent);
+	animation: rotate 25s linear infinite;
+	z-index: 1;
+}
+
+.visual-shapes {
+	position: absolute;
+	top: 0;
+	left: 0;
+	right: 0;
+	bottom: 0;
+	z-index: 3;
+}
+
+.visual-shape {
+	position: absolute;
+	background: rgba(0, 0, 0, 0.9);
+	border-radius: 50%;
+	animation: floatSlow 15s ease-in-out infinite;
+}
+
+.visual-shape:nth-child(1) {
+	width: 140px;
+	height: 140px;
+	top: 20%;
+	left: 20%;
+	animation-delay: -2s;
+}
+
+.visual-shape:nth-child(2) {
+	width: 80px;
+	height: 80px;
+	top: 60%;
+	right: 30%;
+	animation-delay: -5s;
+}
+
+.visual-shape:nth-child(3) {
+	width: 160px;
+	height: 160px;
+	bottom: 25%;
+	left: 30%;
+	animation-delay: -8s;
+}
+
+@keyframes floatSlow {
+
+	0%,
+	100% {
+		transform: translateY(0px) rotate(0deg);
+		opacity: 0.1;
+	}
+
+	50% {
+		transform: translateY(-20px) rotate(180deg);
+		opacity: 0.2;
+	}
+}
+
+.team {
+	background: #f8fafc;
+	position: relative;
+}
+
+.team-grid {
+	display: flex;
+	justify-content: center;
+	flex-wrap: wrap;
+	gap: 3rem;
+	margin-top: 4rem;
+}
+
+.team-member {
+	width: 300px;
+	position: relative;
+	opacity: 0;
+	transform: translateY(40px);
+	transition: all 0.6s ease;
+}
+
+.team-member.animate {
+	opacity: 1;
+	transform: translateY(0);
+}
+
+.member-card {
+	background: linear-gradient(135deg, rgba(255, 255, 255, 0.9), rgba(255, 255, 255, 0.7));
+	border-radius: 25px;
+	padding: 2.5rem;
+	text-align: center;
+	position: relative;
+	overflow: hidden;
+	backdrop-filter: blur(10px);
+	border: 2px solid rgba(139, 69, 19, 0.1);
+	transition: all 0.5s ease;
+}
+
+.member-card:hover {
+	transform: translateY(-10px) rotate(-2deg);
+	border-color: rgba(71, 85, 105, 0.3);
+	box-shadow: 0 20px 40px rgba(71, 85, 105, 0.2);
+}
+
+.member-card::before {
+	content: '';
+	position: absolute;
+	top: 0;
+	left: -100%;
+	width: 100%;
+	height: 100%;
+	background: linear-gradient(90deg, transparent, rgba(100, 116, 139, 0.1), transparent);
+	transition: left 0.5s ease;
+}
+
+.member-card:hover::before {
+	left: 100%;
+}
+
+.member-avatar {
+	width: 144px;
+	height: 144px;
+	background: linear-gradient(135deg, #1e293b, #475569, #64748b);
+	border-radius: 50%;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	margin: 0 auto 1.5rem;
+	font-size: 2.5rem;
+	color: white;
+	position: relative;
+	z-index: 2;
+	overflow: hidden;
+}
+
+.member-avatar img {
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+	border-radius: 50%;
+}
+
+.member-info h3 {
+	font-size: 1.4rem;
+	font-weight: 700;
+	margin-bottom: 0.5rem;
+	color: #1e293b;
+	position: relative;
+	z-index: 2;
+}
+
+.member-role {
+	color: #475569;
+	font-weight: 600;
+	margin-bottom: 1rem;
+	position: relative;
+	z-index: 2;
+}
+
+.member-info p {
+	color: #64748b;
+	font-size: 0.95rem;
+	line-height: 1.6;
+	position: relative;
+	z-index: 2;
+}
+
+.testimonials {
+	background: linear-gradient(135deg, #e2e8f0 0%, #f8fafc 100%);
+	position: relative;
+	overflow: hidden;
+}
+
+.testimonials-container {
+	position: relative;
+	margin-top: 3rem;
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+	gap: 2rem;
+	max-width: 1000px;
+	margin-left: auto;
+	margin-right: auto;
+}
+
+.testimonial {
+	position: relative;
+	opacity: 0;
+	transform: translateY(30px);
+	transition: all 0.6s ease;
+}
+
+.testimonial.animate {
+	opacity: 1;
+	transform: translateY(0);
+}
+
+.testimonial-content {
+	background: rgba(255, 255, 255, 0.8);
+	padding: 2rem;
+	border-radius: 20px;
+	position: relative;
+	backdrop-filter: blur(10px);
+	border: 2px solid rgba(71, 85, 105, 0.1);
+	box-shadow: 0 8px 25px rgba(71, 85, 105, 0.1);
+	height: 100%;
+	display: flex;
+	flex-direction: column;
+	justify-content: space-between;
+}
+
+.testimonial-content::before {
+	content: '"';
+	position: absolute;
+	top: -10px;
+	left: 20px;
+	font-size: 4rem;
+	color: rgba(71, 85, 105, 0.15);
+	font-family: Georgia, serif;
+	line-height: 1;
+}
+
+.testimonial-text {
+	color: #1e293b;
+	font-style: italic;
+	margin-bottom: 1.5rem;
+	font-size: 1rem;
+	line-height: 1.6;
+	position: relative;
+	z-index: 2;
+	flex-grow: 1;
+}
+
+.testimonial-author {
+	display: flex;
+	align-items: center;
+	gap: 1rem;
+	position: relative;
+	z-index: 2;
+	margin-top: auto;
+}
+
+.author-avatar {
+	width: 50px;
+	height: 50px;
+	border-radius: 50%;
+	background: linear-gradient(135deg, #475569, #64748b);
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	color: white;
+	font-weight: 700;
+	font-size: 1rem;
+	flex-shrink: 0;
+}
+
+.author-info h4 {
+	font-weight: 700;
+	color: #1e293b;
+	margin-bottom: 0.2rem;
+	font-size: 0.95rem;
+}
+
+.author-info span {
+	color: #475569;
+	font-size: 0.85rem;
+}
+
+.contact {
+	background: linear-gradient(135deg, #1e293b 0%, #475569 100%);
+	color: white;
+	position: relative;
+	overflow: hidden;
+}
+
+.contact::before {
+	content: '';
+	position: absolute;
+	top: 0;
+	left: 0;
+	right: 0;
+	bottom: 0;
+	background-image:
+		linear-gradient(rgba(255, 255, 255, 0.08) 1px, transparent 1px),
+		linear-gradient(90deg, rgba(255, 255, 255, 0.08) 1px, transparent 1px);
+	background-size: 80px 80px;
+	background-position: 0 0, 0 0;
+	animation: contactGridMove 30s linear infinite;
+}
+
+@keyframes contactGridMove {
+	0% {
+		transform: translate(0, 0);
+	}
+
+	100% {
+		transform: translate(80px, 80px);
+	}
+}
+
+@keyframes zigzagMove {
+	0% {
+		transform: translate(0, 0);
+	}
+
+	100% {
+		transform: translate(40px, 40px);
+	}
+}
+
+.contact .section-title {
+	color: white;
+}
+
+.contact-content {
+	max-width: 700px;
+	margin: 0 auto;
+	position: relative;
+	z-index: 2;
+}
+
+.contact p {
+	font-size: 1.3rem;
+	margin-bottom: 3rem;
+	opacity: 0.95;
+	text-align: center;
+}
+
+.contact-form {
+	display: grid;
+	gap: 2rem;
+	margin-top: 4rem;
+}
+
+.form-group {
+	display: grid;
+	grid-template-columns: 1fr 1fr;
+	gap: 2rem;
+}
+
+.contact-form input,
+.contact-form textarea {
+	padding: 1.5rem;
+	border: none;
+	border-radius: 20px;
+	font-size: 1rem;
+	font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+	font-weight: 400;
+	background: rgba(255, 255, 255, 0.1);
+	color: white;
+	transition: all 0.3s ease;
+	border: 2px solid rgba(255, 255, 255, 0.2);
+	backdrop-filter: blur(10px);
+}
+
+.contact-form input::placeholder,
+.contact-form textarea::placeholder {
+	color: rgba(255, 255, 255, 0.7);
+}
+
+.contact-form input:focus,
+.contact-form textarea:focus {
+	outline: none;
+	background: rgba(255, 255, 255, 0.2);
+	border-color: #64748b;
+	box-shadow: 0 0 0 4px rgba(100, 116, 139, 0.2);
+	transform: scale(1.02);
+}
+
+.contact-form textarea {
+	grid-column: 1 / -1;
+	resize: vertical;
+	min-height: 150px;
+	font-family: inherit;
+}
+
+.submit-btn {
+	background: linear-gradient(135deg, #64748b, #475569);
+	color: white;
+	padding: 1.5rem 3rem;
+	border: none;
+	border-radius: 50px;
+	font-size: 1.1rem;
+	font-weight: 700;
+	cursor: pointer;
+	transition: all 0.4s ease;
+	justify-self: center;
+	position: relative;
+	overflow: hidden;
+}
+
+.submit-btn::before {
+	content: '';
+	position: absolute;
+	top: 0;
+	left: -100%;
+	width: 100%;
+	height: 100%;
+	background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+	transition: left 0.5s ease;
+}
+
+.submit-btn:hover::before {
+	left: 100%;
+}
+
+.submit-btn:hover {
+	transform: translateY(-3px) scale(1.05);
+	box-shadow: 0 15px 30px rgba(100, 116, 139, 0.4);
+}
+
+@media (max-width: 1000px) {
+	.about {
+		grid-template-columns: 1fr;
+		text-align: center;
+		gap: 3rem;
+	}
+}
+
+@media (max-width: 900px) {}
+
+
+@media (max-width: 940px) {
+	.nav-links {
+		display: none;
+		position: absolute;
+		top: 100%;
+		left: 0;
+		right: 0;
+		background: rgba(248, 250, 252, 0.95);
+		backdrop-filter: blur(20px);
+		flex-direction: column;
+		padding: 2rem 5%;
+		box-shadow: 0 10px 30px rgba(71, 85, 105, 0.1);
+		border-radius: 0 0 20px 20px;
+	}
+
+	.nav-links.active {
+		display: flex;
+	}
+
+	.mobile-menu {
+		display: flex;
+	}
+
+	.about {
+		grid-template-columns: 1fr;
+		text-align: center;
+		gap: 4rem;
+	}
+
+	.about-features {
+		grid-template-columns: 1fr;
+	}
+
+	.stats {
+		grid-template-columns: 1fr;
+		gap: 1rem;
+	}
+
+	.form-group {
+		grid-template-columns: 1fr;
+	}
+
+	.section {
+		padding: 5rem 5%;
+	}
+
+	.services-tabs {
+		flex-direction: column;
+		gap: 1rem;
+	}
+
+	.service-tab {
+		width: 100%;
+		flex-shrink: 0;
+		flex-direction: column;
+		text-align: center;
+		gap: 0.8rem;
+	}
+
+	.tab-content {
+		text-align: center;
+	}
+
+	.services-layout {
+		grid-template-columns: 1fr;
+		gap: 2rem;
+	}
+
+	.services-tabs {
+		order: -1;
+	}
+
+	.service-tab:hover,
+	.service-tab.active {
+		transform: translateY(-2px);
+	}
+
+	.team-grid {
+		flex-direction: column;
+		align-items: center;
+	}
+
+	.testimonials-container {
+		grid-template-columns: 1fr;
+		gap: 1.5rem;
+	}
+
+	.testimonial-content {
+		padding: 1.5rem;
+	}
+
+	.testimonial,
+	.testimonial:nth-child(even) {
+		transform: translateY(30px);
+		margin: 0;
+	}
+
+	.testimonial.animate,
+	.testimonial:nth-child(even).animate {
+		transform: translateY(0);
+	}
+
+	.footer-content {
+		flex-direction: column;
+		text-align: center;
+		gap: 1.5rem;
+	}
+
+	.footer-links {
+		flex-direction: column;
+		gap: 1rem;
+	}
+}
+
+@media (max-width: 480px) {
+	.stats {
+		grid-template-columns: 1fr;
+		gap: 1rem;
+	}
+
+	.stat:first-child {
+		grid-column: 1;
+	}
+
+	.service-item {
+		padding: 2rem;
+	}
+
+	.member-card {
+		padding: 2rem;
+	}
+}
+
+.fade-in {
+	opacity: 0;
+	transform: translateY(40px);
+	animation: fadeIn 0.8s ease forwards;
+	animation-delay: var(--delay, 0s);
+}
+
+@keyframes fadeIn {
+	to {
+		opacity: 1;
+		transform: translateY(0);
+	}
+}
+
+
+@keyframes pulse {
+
+	0%,
+	100% {
+		opacity: 1;
+	}
+
+	50% {
+		opacity: 0.7;
+	}
+}
+
+.loading {
+	animation: pulse 2s ease-in-out infinite;
+}
+
+.footer {
+	background: #0f172a;
+	color: white;
+	padding: 3rem 5% 2rem;
+	text-align: center;
+	border-top: 1px solid rgba(71, 85, 105, 0.2);
+}
+
+.footer-content {
+	max-width: 1200px;
+	margin: 0 auto;
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	flex-wrap: wrap;
+	gap: 2rem;
+}
+
+.footer-links {
+	display: flex;
+	gap: 2rem;
+	list-style: none;
+}
+
+.footer-links a {
+	color: rgba(255, 255, 255, 0.7);
+	text-decoration: none;
+	font-weight: 400;
+	transition: color 0.3s ease;
+}
+
+.footer-links a:hover {
+	color: #64748b;
+}
+
+.footer-copyright {
+	color: rgba(255, 255, 255, 0.6);
+	font-size: 0.9rem;
+}
+
+.footer-design {
+	color: rgba(255, 255, 255, 0.5);
+	font-size: 0.85rem;
+}
+
+.footer-design a {
+	color: rgba(255, 255, 255, 0.7);
+	text-decoration: none;
+	transition: color 0.3s ease;
+}
+
+.footer-design a:hover {
+	color: #64748b;
+}
+	</style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="#home" class="logo">
+                <div class="logo-icon">◆</div>
+                <span>StrategicPro</span>
+            </a>
+            <ul class="nav-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#services">Services</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#team">Team</a></li>
+                <li><a href="#testimonials">Testimonials</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+            <div class="mobile-menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+    <section id="home" class="hero">
+        <div class="geometric-shapes">
+            <div class="geo-shape"></div>
+            <div class="geo-shape"></div>
+            <div class="geo-shape"></div>
+            <div class="geo-shape"></div>
+            <div class="geo-shape"></div>
+        </div>
+        <div class="hero-content">
+            <h1 id="hero-headline">Strategic Excellence<br>Redefined</h1>
+            <p id="hero-paragraph">We architect transformative business strategies that transcend conventional thinking and deliver extraordinary results through innovative methodologies.</p>
+            <a href="#services" class="cta-button">Begin Your Journey</a>
+        </div>
+    </section>
+    <section id="services" class="services">
+        <div class="section services-container">
+            <h2 class="section-title fade-in">Our Strategic Arsenal</h2>
+            <div class="services-layout">
+                <div class="services-content">
+                    <div class="service-details active" data-service="strategy">
+                        <h3>Strategic Architecture</h3>
+                        <div class="service-subtitle">Comprehensive Business Framework Design</div>
+                        <p>We design comprehensive business frameworks that integrate market dynamics, competitive intelligence, and organizational capabilities to create sustainable competitive advantages.</p>
+                        <p>Our strategic architecture approach combines deep industry expertise with cutting-edge analytical tools to develop roadmaps that drive exceptional business performance.</p>
+                        <ul class="service-features">
+                            <li><span class="feature-check">✓</span> Market Analysis & Competitive Intelligence</li>
+                            <li><span class="feature-check">✓</span> Strategic Roadmap Development</li>
+                            <li><span class="feature-check">✓</span> Performance Metrics & KPI Framework</li>
+                            <li><span class="feature-check">✓</span> Risk Assessment & Mitigation Planning</li>
+                        </ul>
+                    </div>
+                    <div class="service-details" data-service="digital">
+                        <h3>Digital Metamorphosis</h3>
+                        <div class="service-subtitle">Advanced Digital Ecosystem Transformation</div>
+                        <p>Transform your organization through advanced digital ecosystems that leverage emerging technologies to revolutionize customer experiences and operational efficiency.</p>
+                        <p>We architect comprehensive digital transformations that seamlessly integrate AI, automation, and cloud technologies to create competitive advantages.</p>
+                        <ul class="service-features">
+                            <li><span class="feature-check">✓</span> AI & Automation Implementation</li>
+                            <li><span class="feature-check">✓</span> Cloud Architecture & Migration</li>
+                            <li><span class="feature-check">✓</span> Customer Experience Optimization</li>
+                            <li><span class="feature-check">✓</span> Digital Workforce Development</li>
+                        </ul>
+                    </div>
+                    <div class="service-details" data-service="performance">
+                        <h3>Performance Engineering</h3>
+                        <div class="service-subtitle">Data-Driven Optimization Excellence</div>
+                        <p>Optimize organizational performance through data-driven methodologies and advanced analytics that identify breakthrough opportunities and eliminate operational inefficiencies.</p>
+                        <p>Our performance engineering approach utilizes predictive analytics and machine learning to unlock hidden potential across all business functions.</p>
+                        <ul class="service-features">
+                            <li><span class="feature-check">✓</span> Advanced Analytics & Business Intelligence</li>
+                            <li><span class="feature-check">✓</span> Process Optimization & Automation</li>
+                            <li><span class="feature-check">✓</span> Predictive Modeling & Forecasting</li>
+                            <li><span class="feature-check">✓</span> Cost Reduction & Efficiency Gains</li>
+                        </ul>
+                    </div>
+                    <div class="service-details" data-service="market">
+                        <h3>Market Intelligence</h3>
+                        <div class="service-subtitle">Advanced Market Research & Consumer Insights</div>
+                        <p>Decode complex market signals and consumer behaviors using proprietary research frameworks that reveal hidden opportunities and emerging industry disruptions.</p>
+                        <p>We provide deep market insights through advanced research methodologies, competitive analysis, and trend identification to inform strategic decision-making.</p>
+                        <ul class="service-features">
+                            <li><span class="feature-check">✓</span> Consumer Behavior Analysis</li>
+                            <li><span class="feature-check">✓</span> Market Trend Identification</li>
+                            <li><span class="feature-check">✓</span> Competitive Landscape Mapping</li>
+                            <li><span class="feature-check">✓</span> Opportunity Assessment & Validation</li>
+                        </ul>
+                    </div>
+                    <div class="service-details" data-service="innovation">
+                        <h3>Innovation Catalyst</h3>
+                        <div class="service-subtitle">Breakthrough Innovation Acceleration</div>
+                        <p>Accelerate breakthrough innovation through systematic creativity processes and emerging technology integration that positions your organization at the industry forefront.</p>
+                        <p>Our innovation catalyst methodology combines design thinking, rapid prototyping, and technology scouting to create revolutionary products and services.</p>
+                        <ul class="service-features">
+                            <li><span class="feature-check">✓</span> Innovation Strategy & Roadmapping</li>
+                            <li><span class="feature-check">✓</span> Design Thinking Workshops</li>
+                            <li><span class="feature-check">✓</span> Rapid Prototyping & Testing</li>
+                            <li><span class="feature-check">✓</span> Technology Scouting & Integration</li>
+                        </ul>
+                    </div>
+                    <div class="service-details" data-service="transformation">
+                        <h3>Transformation Orchestration</h3>
+                        <div class="service-subtitle">Comprehensive Change Management Excellence</div>
+                        <p>Navigate complex organizational change with precision-engineered methodologies that ensure seamless transitions and sustained cultural transformation.</p>
+                        <p>We orchestrate enterprise-wide transformations through proven change management frameworks that maximize adoption and minimize disruption.</p>
+                        <ul class="service-features">
+                            <li><span class="feature-check">✓</span> Change Management Strategy</li>
+                            <li><span class="feature-check">✓</span> Cultural Transformation Programs</li>
+                            <li><span class="feature-check">✓</span> Leadership Development & Training</li>
+                            <li><span class="feature-check">✓</span> Implementation & Success Metrics</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="services-tabs">
+                    <div class="service-tab active" data-target="strategy">
+                        <div class="tab-icon">🎯</div>
+                        <div class="tab-content">
+                            <h4>Strategic Architecture</h4>
+                            <p>Comprehensive business frameworks and competitive strategies</p>
+                        </div>
+                    </div>
+                    <div class="service-tab" data-target="digital">
+                        <div class="tab-icon">⚡</div>
+                        <div class="tab-content">
+                            <h4>Digital Metamorphosis</h4>
+                            <p>Advanced digital ecosystems and technology integration</p>
+                        </div>
+                    </div>
+                    <div class="service-tab" data-target="performance">
+                        <div class="tab-icon">📊</div>
+                        <div class="tab-content">
+                            <h4>Performance Engineering</h4>
+                            <p>Data-driven optimization and analytics excellence</p>
+                        </div>
+                    </div>
+                    <div class="service-tab" data-target="market">
+                        <div class="tab-icon">🔬</div>
+                        <div class="tab-content">
+                            <h4>Market Intelligence</h4>
+                            <p>Advanced research and consumer insights</p>
+                        </div>
+                    </div>
+                    <div class="service-tab" data-target="innovation">
+                        <div class="tab-icon">🚀</div>
+                        <div class="tab-content">
+                            <h4>Innovation Catalyst</h4>
+                            <p>Breakthrough innovation and technology scouting</p>
+                        </div>
+                    </div>
+                    <div class="service-tab" data-target="transformation">
+                        <div class="tab-icon">🌊</div>
+                        <div class="tab-content">
+                            <h4>Transformation Orchestration</h4>
+                            <p>Comprehensive change management and cultural transformation</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="about-section">
+        <div class="section about fade-in">
+            <div class="about-content">
+                <div class="highlight">Excellence Through Innovation</div>
+                <h2>Two Decades of Strategic Mastery</h2>
+                <p>We are pioneering consultants who have redefined strategic thinking across global enterprises. Our innovative methodologies have transformed Fortune 500 companies and emerging unicorns alike.</p>
+                
+                <div class="about-features">
+                    <div class="feature-item">
+                        <div class="feature-icon">🎯</div>
+                        <div class="feature-text">Strategic Planning Excellence</div>
+                    </div>
+                    <div class="feature-item">
+                        <div class="feature-icon">📊</div>
+                        <div class="feature-text">Data-Driven Insights</div>
+                    </div>
+                    <div class="feature-item">
+                        <div class="feature-icon">⚡</div>
+                        <div class="feature-text">Rapid Implementation</div>
+                    </div>
+                    <div class="feature-item">
+                        <div class="feature-icon">🚀</div>
+                        <div class="feature-text">Innovation Leadership</div>
+                    </div>
+                </div>
+                
+                <p>From initial strategy conception to full-scale implementation, we orchestrate comprehensive transformations that deliver measurable impact and sustainable competitive advantage.</p>
+                
+                <p>Keep productivity high with <a href="https://timermo.com" rel="nofollow" target="_blank">TimerMo</a> timer tools. Access unlimited vector sticker designs at <a href="https://www.vectorsticker.com" rel="nofollow" target="_blank">VectorSticker</a>.</p>
+            </div>
+            <div class="about-visual">
+                <div class="about-image">
+                    <div class="visual-shapes">
+                        <div class="visual-shape"></div>
+                        <div class="visual-shape"></div>
+                        <div class="visual-shape"></div>
+                    </div>
+                    <img src="./about-image-01.jpg" alt="Strategic Excellence">
+                </div>
+                
+                <div class="stats">
+                    <div class="stat">
+                        <span class="stat-number counter" data-count="200">0</span>
+                        <span class="stat-label">Strategic Transformations</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-number counter" data-count="98">0</span>
+                        <span class="stat-label">Success Rate</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-number counter" data-count="35">0</span>
+                        <span class="stat-label">Industry Awards</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Team Section -->
+    <section id="team" class="team">
+        <div class="section">
+            <h2 class="section-title fade-in">Strategic Visionaries</h2>
+            <div class="team-grid">
+                <div class="team-member fade-in">
+                    <div class="member-card">
+                        <div class="member-avatar">
+                            <img src="./team-member-01.jpg" alt="Michael Thompson" />
+                        </div>
+                        <div class="member-info">
+                            <h3>Michael Thompson</h3>
+                            <div class="member-role">Chief Strategic Officer</div>
+                            <p>Visionary leader with 25+ years architecting transformations for Fortune 100 companies, specializing in digital innovation and organizational renaissance.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="team-member fade-in">
+                    <div class="member-card">
+                        <div class="member-avatar">
+                            <img src="./team-member-02.jpg" alt="Sarah Chen" />
+                        </div>
+                        <div class="member-info">
+                            <h3>Sarah Chen</h3>
+                            <div class="member-role">Strategy Director</div>
+                            <p>Former McKinsey principal with deep expertise in market expansion strategies, competitive intelligence, and breakthrough innovation across technology and life sciences.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="team-member fade-in">
+                    <div class="member-card">
+                        <div class="member-avatar">
+                            <img src="./team-member-03.jpg" alt="David Rodriguez" />
+                        </div>
+                        <div class="member-info">
+                            <h3>David Rodriguez</h3>
+                            <div class="member-role">Innovation Architect</div>
+                            <p>Technology futurist and innovation catalyst with extensive experience in AI, blockchain, and emerging technologies that reshape business paradigms.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="testimonials" class="testimonials">
+        <div class="section">
+            <h2 class="section-title fade-in">Client Transformations</h2>
+            <div class="testimonials-container">
+                <div class="testimonial fade-in">
+                    <div class="testimonial-content">
+                        <p class="testimonial-text">StrategicPro didn't just transform our business model—they revolutionized our entire industry perspective. Their strategic insights generated 200% revenue growth within 24 months.</p>
+                        <div class="testimonial-author">
+                            <div class="author-avatar">JM</div>
+                            <div class="author-info">
+                                <h4>James Mitchell</h4>
+                                <span>CEO, TechCorp Global</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial fade-in">
+                    <div class="testimonial-content">
+                        <p class="testimonial-text">Their digital transformation methodology was extraordinary. We achieved operational excellence while reducing costs by 40% and accelerating time-to-market significantly.</p>
+                        <div class="testimonial-author">
+                            <div class="author-avatar">LW</div>
+                            <div class="author-info">
+                                <h4>Lisa Wang</h4>
+                                <span>COO, Innovation Dynamics</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial fade-in">
+                    <div class="testimonial-content">
+                        <p class="testimonial-text">Working with StrategicPro was transformational. Their market intelligence and strategic planning enabled our successful expansion into five new international markets.</p>
+                        <div class="testimonial-author">
+                            <div class="author-avatar">RJ</div>
+                            <div class="author-info">
+                                <h4>Robert Johnson</h4>
+                                <span>Founder, Global Ventures</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact" class="contact">
+        <div class="section">
+            <h2 class="section-title fade-in">Initiate Your Transformation</h2>
+            <div class="contact-content">
+                <p>Ready to transcend conventional business boundaries? Let's architect your strategic future together.</p>
+                <form class="contact-form fade-in">
+                    <div class="form-group">
+                        <input type="text" placeholder="First Name" required>
+                        <input type="text" placeholder="Last Name" required>
+                    </div>
+                    <div class="form-group">
+                        <input type="email" placeholder="Email Address" required>
+                        <input type="tel" placeholder="Phone Number">
+                    </div>
+                    <input type="text" placeholder="Organization Name">
+                    <textarea placeholder="Describe your strategic vision and transformation goals..." required></textarea>
+                    <button type="submit" class="submit-btn">Launch Strategic Partnership</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-links">
+                <a href="#privacy">Privacy Policy</a>
+                <a href="#terms">Terms of Service</a>
+                <a href="#careers">Careers</a>
+            </div>
+            <div class="footer-copyright">
+                © 2025 StrategicPro. All rights reserved.
+            </div>
+            <div class="footer-design">
+                Design: <a href="https://www.tooplate.com" target="_blank">Tooplate</a>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>
